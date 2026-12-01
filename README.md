@@ -1,5 +1,7 @@
 # Iowa Opioid Settlement Funds by County
 
+[What has your county done with opioid settlement funds?](https://cyclonesrecovery.github.io/Iowa.Opioid.Funding/index.html)
+
 An independent, static GitHub Pages project that organizes selected information from Iowa counties’ 2025 **Opioid Funds – Public Annual Report** submissions to let visitors search by county or city, view reported county-level fund receipts, expenditures and balances, review reported funded activities, and compare selected figures on a county map.
 
 This project is an independent public-information resource. It is not an official State of Iowa or Iowa Attorney General website, and it is not sponsored, approved, or endorsed by the State, the Attorney General, any participating local government, or any settlement administrator.
