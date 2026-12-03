@@ -1,8 +1,14 @@
 // Choropleth of Iowa counties. No basemap tiles: just county shapes.
 window.IAMap = (function () {
   const { escapeHtml: esc, normalizeFips, money, perPerson } = window.IA;
-  const RAMP = ["#d7ece9", "#a6d5cf", "#6bb8af", "#2f918a", "#0e6b66"];
-  const ZERO = "#ffffff", NONE = "#cfd6db", INK = "#18232d";
+  // Colors live in css/styles.css (:root variables) so the page and the map switch themes together.
+  let RAMP, ZERO, NONE, INK, STROKE;
+  function loadPalette() {
+    const cs = getComputedStyle(document.documentElement), v = (n) => cs.getPropertyValue(n).trim();
+    RAMP = [0, 1, 2, 3, 4].map((i) => v(`--m${i}`));
+    ZERO = v("--zero"); NONE = v("--none"); INK = v("--sel"); STROKE = v("--stroke");
+  }
+  loadPalette();
   const compact = (v) => v.toLocaleString("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 });
   const pct = (v) => `${Math.round(v * 100)}%`;
   const METRICS = {
@@ -46,7 +52,7 @@ window.IAMap = (function () {
     return RAMP[breaks.filter((t) => v >= t).length];
   }
 
-  const styleOf = (c) => ({ color: c && c.fips === selected ? INK : "#ffffff", weight: c && c.fips === selected ? 3 : 1, fillColor: colorOf(c), fillOpacity: 1 });
+  const styleOf = (c) => ({ color: c && c.fips === selected ? INK : STROKE, weight: c && c.fips === selected ? 3 : 1, fillColor: colorOf(c), fillOpacity: 1 });
 
   function renderLegend() {
     const m = METRICS[metric], edges = [range[0], ...breaks, range[1]];
@@ -100,6 +106,8 @@ window.IAMap = (function () {
       el.innerHTML = `<p class="note">The map could not load ${esc(window.IA_CONFIG.countyGeoJson)}. Copy County.geojson into this folder. You can still use the search box.</p>`;
     }
   }
+
+  document.addEventListener("themechange", () => { loadPalette(); if (layer) { restyle(); renderLegend(); } });
 
   function highlight(fips) { selected = fips; restyle(); }
   return { init, highlight, match, _setCounties: (c) => (counties = c) };
